@@ -1,6 +1,6 @@
 ---
 name: foldspace-agent-builder
-description: Build an agent experience inside a customer's web app — actions, task agents, navigation routes, and the handler code behind them. Use for any Foldspace build, from an empty tenant to a verified, published experience.
+description: Build an agent experience inside a customer's web or mobile app — actions, task agents, navigation routes, and the handler code behind them. Use for any Foldspace build, from an empty tenant to a verified, published experience.
 ---
 
 # Building a Foldspace agent experience
@@ -29,6 +29,15 @@ Follow <https://foldspace.ai/agents.md>: connect the tools, confirm the account,
 
 Reading the customer's app is `foldspace observe`, in the harness: it reads the
 test window the human signed in to.
+
+## Mobile apps (iOS / Android)
+
+When the agent also runs in the customer's mobile app (Foldspace mobile SDK),
+the same folder actions run there with no web page behind them: API calls
+with a token from the app's `getAuthToken` host function, no DOM. Each action
+declares where it runs (`export const platforms`), and Agent Studio gets the
+same list through `create_action` / `update_action`. The rules are in the
+harness `CLAUDE.md`, section **Native targets**.
 
 ## References
 
