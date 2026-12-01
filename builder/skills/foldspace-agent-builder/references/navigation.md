@@ -52,6 +52,15 @@ may not be exposed by any endpoint. It may live in:
 
 Discover where it actually lives by watching the app, not by assuming REST.
 
+## App routes (mobile app)
+
+A template with the app's own scheme (`myapp://orders/{orderId}`) is an **app
+route**: only conversations in the mobile app get it, and the SDK opens it as
+the app's deep link. A path or an `http(s)` URL is a web route and never reaches
+the app. Use the deep links the app already handles (ask its developers, or
+read its URL schemes); a screen with no deep link can't be a route. Same rules
+as above: a description of the screen's jobs, a lookup action per parameter.
+
 ## Publishing
 
 **Navigation is a published module, and the MCP has no publish tool.**
