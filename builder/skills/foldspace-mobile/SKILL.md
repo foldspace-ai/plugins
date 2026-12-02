@@ -62,14 +62,15 @@ developer; don't raise it yourself.
    development environment only when the developer or Foldspace says the agent
    lives on Foldspace's dev environment. It is one value, not a switch on the
    app's own Debug/Release builds.
-4. **Privacy policy link.** Before the agent gets any data, the SDK asks the user
-   with its own consent sheet (App Store 5.1.2). Look for the app's privacy policy
-   URL: a `privacy` link in settings or about screens, strings, or constants. If you
-   find one, pass it in `start` as `configuration: .init(privacyPolicyURL: URL(string: "…"))`
-   (iOS) or `configuration = Foldspace.Configuration(privacyPolicyUrl = "…")`
-   (Android). It shows as a link in the sheet. If there's none, leave it out and
-   say so in the report. Set `consent: .handledByApp` / `Foldspace.Consent.HANDLED_BY_APP`
-   only when the developer says the app already asks for this permission itself.
+4. **User consent.** Leave it out by default (`consent` defaults to none: the
+   SDK asks nothing). Set it only when the developer asks:
+   - The app asks in its own screens: `consent: .app` / `Foldspace.Consent.APP`,
+     and call `Foldspace.setConsent(true)` where the user agrees. The agent
+     stays hidden until then.
+   - The SDK should ask: `consent: .sheet` / `Foldspace.Consent.SHEET`. Look for
+     the app's privacy policy URL (a `privacy` link in settings or about screens,
+     strings, constants) and pass it as `privacyPolicyURL` (iOS) /
+     `privacyPolicyUrl` (Android) for the sheet's link.
 
 ## 2. Make the changes
 
