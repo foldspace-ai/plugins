@@ -62,6 +62,14 @@ developer; don't raise it yourself.
    development environment only when the developer or Foldspace says the agent
    lives on Foldspace's dev environment. It is one value, not a switch on the
    app's own Debug/Release builds.
+4. **Privacy policy link.** Before the agent gets any data, the SDK asks the user
+   with its own consent sheet (App Store 5.1.2). Look for the app's privacy policy
+   URL: a `privacy` link in settings or about screens, strings, or constants. If you
+   find one, pass it in `start` as `configuration: .init(privacyPolicyURL: URL(string: "…"))`
+   (iOS) or `configuration = Foldspace.Configuration(privacyPolicyUrl = "…")`
+   (Android). It shows as a link in the sheet. If there's none, leave it out and
+   say so in the report. Set `consent: .handledByApp` / `Foldspace.Consent.HANDLED_BY_APP`
+   only when the developer says the app already asks for this permission itself.
 
 ## 2. Make the changes
 
@@ -86,7 +94,10 @@ it goes:
    needs a device ("Hey Siri, ask <App>"); the simulator can't run App Shortcuts.
 3. Launch the app: the agent's launcher shows.
 4. Report: what you added and where, what was already there, the snippet, and
-   anything you stopped on.
+   anything you stopped on. Remind the developer to add a line to their privacy
+   policy saying that the in-app assistant sends messages, voice, account details
+   and (masked) screen contents to Foldspace and the AI services it uses
+   (docs.foldspace.ai/mobile/security/).
 
 ## After setup: navigation
 
