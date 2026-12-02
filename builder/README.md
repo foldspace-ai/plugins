@@ -16,6 +16,7 @@ them and made two mistakes the guidance already covered — because skills must 
 | `references/local-loop.md` | Running the harness; what will mislead you |
 | `references/generations.md` | Changing anything already live |
 | `references/test-mode.md` | Tenants with real users |
+| `skills/foldspace-mobile/` | Installs the Foldspace mobile SDK in a customer's iOS / Android app (run in their app repo) |
 
 
 ## The plugin is one delivery, not the source

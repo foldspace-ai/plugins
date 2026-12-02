@@ -39,6 +39,9 @@ declares where it runs (`export const platforms`), and Agent Studio gets the
 same list through `create_action` / `update_action`. The rules are in the
 harness `CLAUDE.md`, section **Native targets**.
 
+Installing the SDK in the app (dependency, `start`, mic, Siri): the
+`foldspace-mobile` skill.
+
 ## References
 
 | Reference | When |
