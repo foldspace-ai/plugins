@@ -25,7 +25,8 @@ Then find:
 
 Already there? Search for a `Foldspace` package (`foldspace-ios` URL, or a
 package or product named `Foldspace` / `FoldspaceCore`), `Foldspace.start(`,
-`NSMicrophoneUsageDescription`, `AppShortcutsProvider`, `AskAgentIntent`.
+`NSMicrophoneUsageDescription`, `AppShortcutsProvider`, `AskAgentIntent`
+(the struct and its use).
 
 ## 1. Swift package
 
@@ -68,29 +69,58 @@ Without it the SDK hides the voice buttons. It does not crash.
 
 ## 4. Siri: "Ask <App>"
 
-Apple reads App Shortcuts only from the app target, and an app has **one**
-`AppShortcutsProvider`. The SDK ships `AskAgentIntent` (iOS 17+); the app
-declares the phrase.
+Apple reads App Shortcuts, and the intents they start, only from the app
+target: not from the prebuilt Foldspace framework. So the app declares both
+the `AskAgentIntent` (iOS 17+) and the `AppShortcutsProvider`, and an app has
+**one** provider.
 
-**No provider in the app** → new file `AppShortcuts.swift` in the app target's
-sources:
+Search the app target first: `struct AskAgentIntent`, `AppShortcutsProvider`,
+`AskAgentIntent()`, `Foldspace.ask(`.
+
+| Found | Do |
+|---|---|
+| `struct AskAgentIntent` and a provider with `AskAgentIntent()` | Nothing: already set up. Say so. |
+| No `AskAgentIntent` struct, no provider | New file `AskAgentIntent.swift` with the intent **and** the provider below. |
+| No `AskAgentIntent` struct, a provider | New file `AskAgentIntent.swift` with the intent only; add the `AppShortcut` line to their provider. |
+| A provider already lists `AskAgentIntent()` but the app has no struct (it came from an older SDK) | Add the intent only. Don't touch the provider. |
+| A `struct AskAgentIntent` that doesn't call `Foldspace.ask` | Another intent with the same name: stop and ask. |
+
+The code, in the app target's sources (from the SDK's `ios/AGENTS.md`):
 
 ```swift
 import AppIntents
 import Foldspace
 
 @available(iOS 17.0, *)
+struct AskAgentIntent: AppIntent {
+    static let title: LocalizedStringResource = "Ask the agent"
+    static let description = IntentDescription("Ask the app's AI agent a question, or tell it what to do in the app.")
+    static let openAppWhenRun = true
+
+    @Parameter(title: "Request", requestValueDialog: "What do you want to ask?")
+    var request: String
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        Foldspace.ask(request, source: "siri") // keep "siri": the agent's systemAssistant switch turns it off
+        return .result()
+    }
+}
+
+@available(iOS 17.0, *)
 struct AppShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
-        AppShortcut(intent: AskAgentIntent(), phrases: ["Ask \(.applicationName)"], shortTitle: "Ask the agent", systemImageName: "sparkles")
+        AppShortcut(intent: AskAgentIntent(), phrases: ["Ask \(.applicationName)"],
+                    shortTitle: "Ask the agent", systemImageName: "sparkles")
     }
 }
 ```
 
-If a type named `AppShortcuts` already exists, pick another name.
+If a type named `AppShortcuts` already exists, pick another name for the
+provider.
 
-**The app has a provider** → add only the `AppShortcut(intent: AskAgentIntent(), …)`
-line to its `appShortcuts`, and `import Foldspace` to that file. Then:
+**The app has a provider** → leave out the `AppShortcuts` struct; add only the
+`AppShortcut(intent: AskAgentIntent(), …)` line to its `appShortcuts`. Then:
 
 - `AskAgentIntent` needs iOS 17. If the provider can run on iOS 16 (no
   `@available(iOS 17…)` and a deployment target below 17), stop and ask:
@@ -103,8 +133,8 @@ line to its `appShortcuts`, and `import Foldspace` to that file. Then:
   ask: `Foldspace` (Siri answers in one step through the agent) or
   `FoldspaceCore` (no tool; their shortcuts stay in Siri). Same `import Foldspace`.
 
-Don't add an `AppIntentsPackage` for Foldspace: with the package linked
-statically it stops every App Intent in the app from registering.
+Don't add an `AppIntentsPackage` for Foldspace: it stops every App Intent in
+the app from registering.
 
 ## Login snippet (print it)
 

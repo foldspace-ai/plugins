@@ -13,7 +13,7 @@ Nothing else: no actions, no routes, no refactors.
 | SDK dependency | Swift package | Gradle dependency |
 | `Foldspace.start(...)` at launch | App `init` / `AppDelegate` | `Application.onCreate` |
 | Microphone | one `Info.plist` key | nothing (the SDK's manifest adds it) |
-| Siri / assistant | `AppShortcutsProvider` with `AskAgentIntent` | nothing (the SDK adds the launcher shortcut) |
+| Siri / assistant | `AskAgentIntent` + `AppShortcutsProvider` in the app target | nothing (the SDK adds the launcher shortcut) |
 | **Printed, not written** | `identify` / `getAuthToken` / `reset` | same |
 
 ## Rules

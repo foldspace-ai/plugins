@@ -1,6 +1,6 @@
 {
   "name": "foldspace-agent-builder",
-  "version": "2.1.2",
+  "version": "2.1.3",
   "description": "Build a Foldspace agent experience inside a customer's web or mobile app — one playbook and the Foldspace MCP servers.",
   "author": { "name": "Foldspace" }
 }
